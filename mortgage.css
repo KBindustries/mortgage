@@ -1,0 +1,100 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+  }
+  .calculator {
+    background: #fff;
+    max-width: 450px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+h2 {
+    text-align: left;
+    margin-bottom: 20px;
+}
+a{
+    color: #0077cc;
+    text-decoration: none;
+    margin-bottom: 20px;
+    margin-left: 390px;
+}
+.side{
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+}
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+  }
+  input{
+    width: 60%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+ select {
+    width: 70%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  .radio-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+  }
+  button {
+    display: block;
+    margin: 20px auto 0;
+    margin-top: 20px;
+    width: 80%;
+    height: 35px;
+    padding: 12px;
+    background: #0077cc;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease; /* Smooth transition */
+  }
+  button:active {
+    transform: translateY(1px); /* Moves the button down slightly */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Adjusts the shadow for a pressed effect */
+  }
+  button:hover {
+    background: #005fa3;
+  }
+  .result-box {
+    margin-top: 25px;
+    padding: 15px;
+    background: #e9f5ff;
+    border: 1px solid #0077cc;
+  }
+span {
+    width: 100%;
+    font-size: 16px;
+
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+  .result-box p {
+    margin: 5px 0;
+  }
+  .notice {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  .highlight {
+    font-weight: bold;
+    font-size: 18px;
+    color: #0077cc;
+  }

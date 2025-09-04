@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Calculator</title>
+    <link rel="stylesheet" href="mortgage.css">
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Mortgage Calculator</h2>
+    <a href="#" id="clearAll">Clear all</a>
+
+
+    <label for="amount">Loan Amount</label>
+    <input type="number" id="amount" placeholder="Enter loan amount">
+
+    <div class="radio-group" id="currencyOptions">
+        <label><input type="radio" name="currency" value="$"> $</label>
+        <label><input type="radio" name="currency" value="€"> €</label>
+        <label><input type="radio" name="currency" value="XAF"> XAF</label>
+        <label><input type="radio" name="currency" value="¥"> ¥</label>
+        <label><input type="radio" name="currency" value="₦"> ₦</label>
+    </div>
+
+   <div class="side">
+    <div class="rate">
+        <label for="rate">Interest Rate (%)</label>
+        <input type="number" id="rate" step="0.01" placeholder="e.g. 5">
+    </div>
+    <div class="term">
+        <label for="term">Loan Term</label>
+        <input type="number" id="term" placeholder="Enter term">
+    </div>
+    </div>
+
+    <label for="termType">Term Type</label>
+    <select id="termType">
+      <option value="days">Days</option>
+      <option value="weeks">Weeks</option>
+      <option value="months">Months</option>
+      <option value="years" selected>Years</option>
+    </select>
+
+    <label>Repayment Type</label>
+    <div class="radio-group">
+      <label><input type="radio" name="repaymentType" value="repayment" checked> Repayment</label>
+      <label><input type="radio" name="repaymentType" value="interest"> Interest Only</label>
+    </div>
+
+    <div class="result-box" id="resultBox">
+       
+      <p class="notice">Your results are shown below based on the information you provided. To adjust the results, edit the form and click "calculate repayments" again.</p>
+    
+      <button onclick="calculate()">Calculate Repayments</button>&nbsp;&nbsp;
+      <p>results: <br></p>
+        <p class="highlight" id="resultText"></p>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+    const currency = document.querySelector("input[name='currency']:checked")?.value || "$";
+      const amount = parseFloat(document.getElementById("amount").value);
+      const rate = parseFloat(document.getElementById("rate").value) / 100;
+      let term = parseInt(document.getElementById("term").value);
+      const termType = document.getElementById("termType").value;
+      const repaymentType = document.querySelector("input[name='repaymentType']:checked").value;
+
+      if (!amount || !rate || !term) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      // Convert term into years
+      switch(termType) {
+        case "days": term = term / 365; break;
+        case "weeks": term = term / 52; break;
+        case "months": term = term / 12; break;
+        case "years": default: break;
+      }
+
+      let monthlyPayment;
+      if (repaymentType === "repayment") {
+        const monthlyRate = rate / 12;
+        const totalMonths = term * 12;
+        monthlyPayment = amount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -totalMonths));
+      } else {
+        // Interest only
+        monthlyPayment = (amount * rate) / 12;
+      }
+
+      const resultBox = document.getElementById("resultBox");
+      const resultText = document.getElementById("resultText");
+
+      resultText.textContent = `Monthly Payment: ${currency}${monthlyPayment.toFixed(2)}`;
+      resultBox.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
